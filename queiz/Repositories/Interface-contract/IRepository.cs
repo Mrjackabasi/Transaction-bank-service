@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace queiz.Repositories.Interface_contract
+{
+    public interface IRepository<T>where T : class
+    {
+        void Add(T entity);
+
+        void Update(T entity);
+
+        void Delete(T entity);
+
+        List<T> GetAll();
+    }
+}
