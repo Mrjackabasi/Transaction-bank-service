@@ -23,7 +23,7 @@ namespace queiz.Repositories.Repositori_Implement
         {
             using var con= _sqlConnectionFactory.CreateConnection();
 
-            var sql = @"INSERT INTO TransAction
+            var sql = @"INSERT INTO [TransAction]
                         (TransactionId,SourceCardNumber,DestinationCardNumber,Amount,TransactionDate,IsSuccessful)
                            VALUES
                            (@TransactionId,@SourceCardNumber,@DestinationCardNumber,@Amount,@TransactionDate,@IsSuccessful)";
@@ -33,14 +33,14 @@ namespace queiz.Repositories.Repositori_Implement
         public List<TransAction> GetAll()
         {
             using var con = _sqlConnectionFactory.CreateConnection();
-            var sql = "SELECT * FROM TransAction";
+            var sql = "SELECT * FROM [TransAction]";
             return con.Query<TransAction>(sql).ToList();
         }
 
         public List<TransAction> GetByCardNumber(string cardNumber)
         {
             using var con = _sqlConnectionFactory.CreateConnection();
-            var sql = @"SELECT * FROM TransAction AS T
+            var sql = @"SELECT * FROM [TransAction] AS T
                         WHERE T.SourceCardNumber=@CardNumber OR T.DestinationCardNumber=@CardNumber";
             return con.Query<TransAction>(sql, new { CardNumber = cardNumber }).ToList();
         }
@@ -48,7 +48,7 @@ namespace queiz.Repositories.Repositori_Implement
         public TransAction GetById(Guid transactionId)
         {
             using var con = _sqlConnectionFactory.CreateConnection();
-            var sql = @"SELECT * FROM TransAction AS T
+            var sql = @"SELECT * FROM [TransAction] AS T
                         WHERE T.TransactionId=@TransactionId
                       ";
             return con.QueryFirstOrDefault<TransAction>(sql, new { TransactionId = transactionId });
@@ -64,7 +64,7 @@ namespace queiz.Repositories.Repositori_Implement
 
  SELECT ISNULL(SUM(Amount), 0)
 
- FROM TransAction
+ FROM [TransAction]
 
  WHERE SourceCardNumber = @CardNumber
 

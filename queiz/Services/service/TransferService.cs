@@ -52,7 +52,7 @@ namespace queiz.Services.service
                 request.DestinationCardNumber.Length != 16)
                 return Result<TransactionDto>.Failure("Card numbers must be exactly 16 digits long.");
             if (request.Amount > MaxTransactionAmount)
-                return Result<TransactionDto>.Failure($"Transfer amount Cannot Exceed{MaxTransactionAmount:NO}");
+                return Result<TransactionDto>.Failure($"Transfer amount Cannot Exceed{MaxTransactionAmount:N0}");
 
             var sourceCard = _cardRepository.GetByCardNumber(request.SourceCardNumber);
 
@@ -76,7 +76,7 @@ namespace queiz.Services.service
             decimal dailyTransferredAmount = _transactionRepository.GetDailyTransferredAmount(request.SourceCardNumber, DateTime.Today);
 
             if (dailyTransferredAmount + request.Amount > DailyTransferLimit)
-                return Result<TransactionDto>.Failure($"Daily transfer limit is {DailyTransferLimit:NO}");
+                return Result<TransactionDto>.Failure($"Daily transfer limit is {DailyTransferLimit:N0}");
          
 
             if (sourceCard.Balance < request.Amount)
@@ -88,7 +88,7 @@ namespace queiz.Services.service
             if (sourceCard.Balance < totalAmount)
                 return Result<TransactionDto>.Failure("Insufficient balance for transfer amount and fee.");
 
-            sourceCard.Balance -= request.Amount;
+            sourceCard.Balance -= totalAmount;
             destinationCard.Balance += request.Amount;
 
 
@@ -118,7 +118,7 @@ namespace queiz.Services.service
             };
 
             return Result<TransactionDto>.Success(
-                "Money transferred successfully.",
+                $"Money transferred successfully. Transfer fee:{fee:N0}.",
                 transactionDto);
         }
 
