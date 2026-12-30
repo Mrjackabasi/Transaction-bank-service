@@ -5,8 +5,15 @@ using System.Text;
 
 namespace queiz.Repositories.Interface_contract
 {
-    public interface ITransactionRepository :IRepository<TransAction>
+    public interface ITransactionRepository 
     {
-        List<TransAction> GetTransactions(string cardNumber);
+        void Add(TransAction transaction);
+
+        TransAction GetById(Guid transactionId);
+
+        List<TransAction> GetAll();
+
+        List<TransAction> GetByCardNumber(string cardNumber);
+        decimal GetDailyTransferredAmount(string cardNumber, DateTime date);
     }
 }

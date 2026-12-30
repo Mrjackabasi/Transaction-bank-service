@@ -11,22 +11,24 @@ class Program
 {
     static void Main(string[] args)
     {
-        // Storage
-        IStorage<Card> cardStorage =
-            new FileStorage<Card>("Data/cards.json");
 
-        IStorage<TransAction> transactionStorage =
-            new FileStorage<TransAction>("Data/transactions.json");
+        string connectionString = "Data Source=.\\HOSEINABASIAN;database=BankingTransaction;Integrated Security = True; Persist Security Info=False;Pooling=False;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;Application Name = \"SQL Server Management Studio\"; Command Timeout = 0";
 
-        // Seed
-        SeedData.Initialize(cardStorage);
+
+        SqlConnectionFactory factory = new SqlConnectionFactory(connectionString);
+            
+
+
+ 
 
         // Repositories
         ICardRepository cardRepository =
-            new CardRepository(cardStorage);
+            new CardRepository(factory);
 
         ITransactionRepository transactionRepository =
-            new TransactionRepository(transactionStorage);
+            new TransactionRepository(factory);
+        // Seed
+        SeedData.Initialize(cardRepository);
 
         // Services
         IAuthenticationService authenticationService =

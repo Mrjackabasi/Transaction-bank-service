@@ -8,7 +8,7 @@ namespace queiz.DATA
 {
     public class SeedData
     {
-        public static void Initialize(IStorage<Card> cardStorage)
+        public static void Initialize(ICardRepository cardStorage)
         {
             var cards = cardStorage.GetAll();
 
@@ -38,7 +38,10 @@ namespace queiz.DATA
                 }
             };
 
-            cardStorage.save(initialCards);
+            foreach (var card in initialCards)
+            {
+                cardStorage.Add(card);
+            }
         }
     }
 }

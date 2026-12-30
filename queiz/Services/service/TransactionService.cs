@@ -22,7 +22,7 @@ namespace queiz.Services.service
             if (string.IsNullOrWhiteSpace(cardNumber) || cardNumber.Length != 16)
                 return Result<List<TransactionDto>>.Failure(" Card Number is not valid");
 
-            var transactions = _transactionRepository.GetTransactions(cardNumber);
+            var transactions = _transactionRepository.GetByCardNumber(cardNumber);
             var transactionDtos = transactions.Select(t => new TransactionDto
             {
                 TransactionId = t.TransactionId,
