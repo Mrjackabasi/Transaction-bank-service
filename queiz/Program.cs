@@ -24,6 +24,7 @@ class Program
         // Repositories
         ICardRepository cardRepository =
             new CardRepository(factory);
+        var cardService = new CardService(cardRepository);
 
         ITransactionRepository transactionRepository =
             new TransactionRepository(factory);
@@ -47,7 +48,7 @@ class Program
         ShowMainMenu(
             authenticationService,
             transferService,
-
+            cardService,
             transactionService);
     }
 
@@ -56,6 +57,7 @@ class Program
     static void ShowMainMenu(
         IAuthenticationService authenticationService,
         ITransferService transferService,
+         ICardService cardService,
 
         ITransactionService transactionService)
     {
@@ -81,7 +83,7 @@ class Program
                     Login(
                         authenticationService,
                         transferService,
-
+                        cardService,
                         transactionService);
                     break;
 
@@ -102,6 +104,7 @@ class Program
     static void Login(
     IAuthenticationService authenticationService,
     ITransferService transferService,
+    ICardService cardService,
     ITransactionService transactionService)
     {
         while (true)
@@ -125,7 +128,8 @@ class Program
                 ShowUserMenu(
                     cardNumber,
                     transferService,
-                    transactionService);
+                    transactionService,
+                    cardService);
 
                 return;
             }
@@ -148,7 +152,8 @@ class Program
     static void ShowUserMenu(
       string cardNumber,
       ITransferService transferService,
-      ITransactionService transactionService)
+      ITransactionService transactionService,
+      ICardService cardService)
     {
         bool isLoggedIn = true;
 
@@ -161,7 +166,8 @@ class Program
             Console.WriteLine("================================");
             Console.WriteLine("1. Transfer Money");
             Console.WriteLine("2. View Transaction History");
-            Console.WriteLine("3. Logout");
+            Console.WriteLine("3. Show Balance");
+            Console.WriteLine("4. Logout");
             Console.WriteLine("================================");
             Console.Write("Select an option: ");
 
@@ -178,6 +184,10 @@ class Program
                     break;
 
                 case "3":
+                    ShowBalance(cardNumber, cardService);
+                    break;
+
+                case "4":
                     Logout();
                     isLoggedIn = false;
                     break;
@@ -190,6 +200,23 @@ class Program
         }
     }
 
+    private static void ShowBalance(string cardNumber, ICardService cardService)
+    {
+        var result = cardService.GetCard(cardNumber);
+
+        if (result.IsSuccess && result.Data != null)
+        {
+            Console.WriteLine($"Current Balance: {result.Data.Balance}");
+        }
+        else
+        {
+            Console.WriteLine("Failed to retrieve card details.");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("Press any key to continue...");
+        Console.ReadKey();
+    }
 
     static void TransferMoney(
         string sourceCardNumber,
